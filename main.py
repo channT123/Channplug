@@ -36,6 +36,6 @@ async def main():
             print("Sent plug!", flush=True)
         except Exception as e:
             print(f"Error: {e}", flush=True)
-        await asyncio.sleep(3600)
+        await asyncio.sleep(10)
 
 asyncio.run(main())
