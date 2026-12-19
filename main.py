@@ -1,37 +1,37 @@
-import os
-import asyncio
+import os, asyncio
 from telethon import TelegramClient
 from telethon.sessions import StringSession
+from flask import Flask
+import threading
 
-API_ID = int(os.getenv("API_ID"))
-API_HASH = os.getenv("API_HASH")
-SESSION = os.getenv("SESSION_STRING")
-GROUP_ID = int(os.getenv("GROUP_ID"))
+app = Flask(__name__)
+@app.route('/')
+def home():
+    return "Bot is running!"
 
-PLUG_TEXT = """🔥 CHANN DISCOUNTED LOAD 🔥
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
 
-Mura na, Mabilis pa!
+threading.Thread(target=run_web, daemon=True).start()
 
-PRICELIST 👇
-https://t.me/discountedgtmpromo/58
+API_ID = int(os.environ.get("API_ID", "0"))
+API_HASH = os.environ.get("API_HASH", "")
+SESSION = os.environ.get("SESSION_STRING", "")
+GROUP_ID = int(os.environ.get("GROUP_ID", "0"))
 
-PAANO MAG-ORDER:
-JOIN dito: https://t.me/globetmpromo
-PM ako dito: https://t.me/channT123
-"""
+MESSAGE = "Check mo to! 🔥"
 
 async def main():
     client = TelegramClient(StringSession(SESSION), API_ID, API_HASH)
-    await client.start()
-    print("Userbot naka-online na!")
+    await client.connect()
+    print("Connected!")
     while True:
         try:
-            await client.send_message(GROUP_ID, PLUG_TEXT)
-            print("Nag-plug sa sarili kong group!")
+            await client.send_message(GROUP_ID, MESSAGE)
+            print("Sent plug!")
         except Exception as e:
-            print(f"Failed: {e}")
-        # 1 hour = 3600. Wag mo babaan, ma-ban ka!
+            print(f"Error: {e}")
         await asyncio.sleep(3600)
 
-if __name__ == "__main__":
-    asyncio.run(main())
+asyncio.run(main())
